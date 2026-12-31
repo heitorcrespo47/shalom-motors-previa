@@ -296,3 +296,8 @@ fieldset{border:0;padding:0;margin-bottom:2.8rem;min-width:0}legend{font:740 1.5
 @media (max-width:640px){.grade{grid-template-columns:minmax(0,1fr)}.prod-foto .moto{height:300px}.loja-grade .prod:first-child:nth-last-child(3n+1){display:flex;padding-block:1.2rem}.loja-grade .prod:first-child:nth-last-child(3n+1) .prod-txt{align-self:stretch;gap:.2rem}.loja-grade .prod:first-child:nth-last-child(3n+1) .prod-pe{justify-content:space-between;gap:1rem}.loja-grade .prod:first-child:nth-last-child(3n+1) .preco strong{font-size:1.9rem}}
 @media (max-width:520px){.opcoes,.campos{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+/* economia na página inicial: a faixa da tomada fica acima do texto e nunca o cobre (litro de R$ 2 a R$ 20) */
+[data-pagina=home] .tomada{padding:3.2rem var(--lado) 2rem}[data-pagina=home] .tomada i{bottom:auto;height:1.25rem}[data-pagina=home] .tomada>div{margin-left:0}
+[data-pagina=home] .sobra strong{white-space:nowrap}
+@media (max-width:820px){[data-pagina=home] .tomada{padding-block:2.8rem 1.8rem}[data-pagina=home] .sobra{margin-left:0}[data-pagina=home] .sobra strong{font-size:min(6rem,15.5vw)}}
