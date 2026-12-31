@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Shalom Motors | Scooters, motos e bikes elétricas em Araçatuba</title>
+<meta name="description" content="Scooters, motos e bicicletas elétricas de até 32 km/h em Araçatuba. Garantia de 1 ano, primeira revisão e entrega grátis na região.">
+<meta name="theme-color" content="#1c39e0">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Shalom Motors | Prévia do site">
+<meta property="og:description" content="Demonstração do site com loja online.">
+<meta property="og:url" content="https://heitorcrespo47.github.io/shalom-motors-previa/">
+<meta property="og:image" content="https://heitorcrespo47.github.io/shalom-motors-previa/assets/loja/previa.jpg">
+<meta property="og:image:width" content="675">
+<meta property="og:image:height" content="1200">
+<link rel="icon" href="assets/logo-shalom.png">
+<link rel="preload" href="assets/fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body data-pagina="home">
+<main id="conteudo">
+<section class="arranque" aria-label="Modelos em destaque">
+  <div class="piso" id="piso" aria-hidden="true"></div>
+  <p class="nomao" id="nomao" aria-hidden="true"></p>
+  <div class="arr-moto" id="palco-moto"></div>
+  <div class="arr-txt">
+    <h1>É só carregar e sair rodando.</h1>
+    <p>Scooters, motos e bikes elétricas em Araçatuba. Sem CNH, sem placa e sem posto de gasolina.</p>
+    <div class="acoes"><a class="btn btn-claro" href="loja.html">Ver a loja</a><a class="btn btn-linha" href="#visita">Marcar test ride</a></div>
+  </div>
+  <div class="arr-gas" id="arr-gas"><output id="vel" aria-hidden="true"><b>0</b> km/h</output><button type="button" id="gas-btn">Segure para acelerar</button></div>
+  <div class="arr-ficha" id="palco-ficha" aria-live="polite"></div>
+  <div class="arr-fila" id="fila" role="group" aria-label="Escolha o modelo"></div>
+</section>
+
+<section class="linha" id="modelos">
+  <div class="miolo cab"><h2>Sete jeitos de largar a gasolina</h2><a class="link" href="loja.html">Comparar todos os modelos</a></div>
+  <ul class="tiras" id="tiras"></ul>
+</section>
+
+<section class="mapa" id="autonomia">
+  <div class="mapa-tela" id="mapa-tela"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div id="pinos" aria-hidden="true"></div></div>
+  <div class="miolo mapa-in"><div class="mapa-txt">
+    <h2>A cidade inteira cabe numa carga</h2>
+    <p>Digite de onde você sai e para onde vai. O caminho aparece no mapa de verdade de Araçatuba.</p>
+    <form class="trajeto" id="trajeto" novalidate>
+      <div class="campo" data-k="de"><label for="campo-de">De</label><div class="campo-in"><input id="campo-de" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lista-de" aria-describedby="aviso-de" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Rua e número, bairro ou lugar"><ul id="lista-de" role="listbox" aria-label="Endereços encontrados" hidden></ul></div></div>
+      <p class="aviso" id="aviso-de" role="status" hidden></p>
+      <div class="campo" data-k="ate"><label for="campo-ate">Até</label><div class="campo-in"><input id="campo-ate" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lista-ate" aria-describedby="aviso-ate" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Rua e número, bairro ou lugar"><ul id="lista-ate" role="listbox" aria-label="Endereços encontrados" hidden></ul></div></div>
+      <p class="aviso" id="aviso-ate" role="status" hidden></p>
+      <button type="button" id="inverte" aria-label="Inverter partida e destino"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg></button>
+      <div class="campo"><label for="mapa-modelo">Com a</label><div class="campo-in"><select id="mapa-modelo"></select></div></div>
+    </form>
+    <p class="sug" id="sug-titulo">Sugestões de destino</p>
+    <div class="destinos" id="destinos" role="group" aria-labelledby="sug-titulo"></div>
+    <div class="mapa-res" aria-live="polite"><p><b id="vezes"></b><span id="vezes-txt"></span></p></div>
+    <div class="carga" aria-hidden="true"><span id="carga-txt">Carga completa</span><i><i id="carga-barra"></i></i></div>
+    <small>Distâncias calculadas pelas ruas, sem considerar mão única. Autonomia máxima do modelo, que varia com peso e relevo. Mapa © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</small>
+  </div></div>
+</section>
+
+<section class="economia" id="economia">
+  <div class="miolo eco-topo"><h2>Quanto a gasolina leva de você?</h2>
+    <div class="eco-form">
+      <label>Você roda por dia <output id="o-km"></output><input type="range" id="km" min="5" max="50" step="1" value="20"></label>
+      <label>Preço do litro <output id="o-gas"></output><input type="range" id="gas" min="5" max="8" step="0.05" value="6.3"></label>
+      <label>Seu veículo faz <output id="o-kml"></output><input type="range" id="kml" min="8" max="45" step="1" value="30"></label>
+    </div></div>
+  <div class="bombas">
+    <div class="bomba posto"><span>No posto, por mês</span><b id="v-gas"></b></div>
+    <div class="bomba tomada"><i id="b-luz"></i><div><span>Na tomada, por mês</span><b id="v-luz"></b></div>
+      <p class="sobra" aria-live="polite"><span>Sobra por ano</span><strong id="ano"></strong></p></div>
+  </div>
+  <div class="miolo eco-pe"><p id="recarga"></p><small>Estimativa: 30 dias por mês, 0,03 kWh por km e energia a R$ 0,95 o kWh.</small></div>
+</section>
+
+<section class="showroom" id="showroom">
+  <figure><video src="assets/loja/loja.mp4" poster="assets/loja/loja.webp" muted loop playsinline preload="metadata" aria-label="Showroom da Shalom Motors em Araçatuba"></video><button class="pausa" id="pausa" type="button">Pausar vídeo</button></figure>
+  <div class="show-txt">
+    <h2>Compra pelo site, com loja de verdade por trás</h2>
+    <p class="intro">O showroom fica na Cristiano Olsen. Você vê, senta, testa e só depois decide.</p>
+    <dl class="garantias">
+      <div><dt>1 ano de garantia</dt><dd>No motor e na bateria.</dd></div>
+      <div><dt>Primeira revisão grátis</dt><dd>Feita na própria loja.</dd></div>
+      <div><dt>Entrega grátis</dt><dd>Para toda a região de Araçatuba.</dd></div>
+      <div><dt>Até 21x no cartão</dt><dd>Ou financiamento facilitado.</dd></div>
+      <div><dt>Nota fiscal</dt><dd>Produto com procedência.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="duvidas miolo" id="duvidas">
+  <h2>Antes de comprar</h2>
+  <div>
+    <details open><summary>Preciso de CNH ou de placa?</summary><p>Não para os modelos da loja, que são limitados a 32 km/h. Mesmo assim, use capacete e confira com a equipe as regras de circulação da sua cidade.</p></details>
+    <details><summary>Onde eu carrego?</summary><p>Na tomada comum de casa ou do trabalho. A recarga completa leva de 4 a 8 horas, conforme o modelo.</p></details>
+    <details><summary>Quanto roda com uma carga?</summary><p>De 50 a 63 km, conforme o modelo, o peso e o relevo do trajeto.</p></details>
+    <details><summary>Posso testar antes?</summary><p>Pode. O test ride é feito na loja. Marque pelo formulário abaixo ou pelo WhatsApp.</p></details>
+    <details><summary>E se der problema?</summary><p>Motor e bateria têm 1 ano de garantia e o atendimento é feito pela própria Shalom Motors, em Araçatuba.</p></details>
+  </div>
+</section>
+
+<section class="visita" id="visita">
+  <canvas id="visita-mapa" aria-hidden="true"></canvas>
+  <div class="miolo visita-in">
+    <div class="visita-txt"><h2>Venha dar uma volta</h2>
+      <p>Rua Cristiano Olsen, 2662<br>Araçatuba, SP</p><p>Segunda a sexta, 9h às 18h<br>Sábado, 9h às 13h</p>
+      <a class="btn btn-claro" id="mapa" target="_blank" rel="noopener">Abrir no mapa</a></div>
+    <form id="ride" class="cartao" novalidate>
+      <h3>Marcar test ride</h3>
+      <label>Seu nome<input name="nome" autocomplete="name" required></label>
+      <label>Modelo<select name="modelo" id="ride-modelo"></select></label>
+      <label>Melhor dia<input name="dia" type="date" required></label>
+      <p class="erro" role="alert" hidden></p>
+      <button class="btn">Continuar no WhatsApp</button>
+      <small>Abre uma conversa com a mensagem pronta. Você confere antes de enviar.</small>
+    </form>
+  </div>
+</section>
+</main>
+<script src="js/data.js"></script><script src="js/base.js"></script><script src="js/mapa.js"></script><script src="js/enderecos.js"></script><script src="js/corrente.js"></script><script src="js/trajeto.js"></script><script src="js/home.js"></script>
+</body></html>
