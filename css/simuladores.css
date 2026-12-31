@@ -1,0 +1,9 @@
+/* Fontes, tamanhos, espaços e alinhamentos vêm todos de site.css (a página usa data-pagina="home").
+   Aqui fica só o que a página inicial não tem: os dois atalhos do topo sempre visíveis no celular. */
+input[type=range]{touch-action:pan-y}
+@media (max-width:820px){
+  .topo .sim-nav{display:flex;position:static;flex-direction:row;gap:.3rem;padding:0;margin-right:-.7rem;background:none}
+  .topo .sim-nav a{display:flex;align-items:center;min-height:44px;font-size:1rem;padding:.6rem .7rem}
+}
+/* celular deitado: o mapa não prende na tela, senão falta espaço para o formulário */
+@media (max-width:820px) and (max-height:480px){.mapa-tela{position:relative;top:auto;height:70svh}}

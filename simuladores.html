@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Simuladores de autonomia e economia | Shalom Motors</title>
+<meta name="description" content="Veja no mapa de Araçatuba quantas idas e voltas cabem numa carga e quanto você economiza trocando a gasolina pela tomada.">
+<meta name="theme-color" content="#1c39e0">
+<link rel="icon" href="assets/logo-shalom.png">
+<link rel="preload" href="assets/fontes/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/simuladores.css">
+</head>
+<body data-pagina="home">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo"><div class="miolo topo-in">
+  <a class="marca" href="index.html" aria-label="Shalom Motors, ir para o site"><img src="assets/logo-shalom-escuro.webp" alt="Shalom Motors" width="718" height="476"></a>
+  <nav class="sim-nav" aria-label="Simuladores"><a href="#autonomia">Autonomia</a><a href="#economia">Economia</a></nav>
+</div></header>
+<main id="conteudo">
+<h1 class="so-leitor">Simuladores de autonomia e economia</h1>
+<section class="mapa" id="autonomia">
+  <div class="mapa-tela" id="mapa-tela"><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas><div id="pinos" aria-hidden="true"></div></div>
+  <div class="miolo mapa-in"><div class="mapa-txt">
+    <h2>A cidade inteira cabe numa carga</h2>
+    <p>Digite de onde você sai e para onde vai. O caminho aparece no mapa de verdade de Araçatuba.</p>
+    <form class="trajeto" id="trajeto" novalidate>
+      <div class="campo" data-k="de"><label for="campo-de">De</label><div class="campo-in"><input id="campo-de" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lista-de" aria-describedby="aviso-de" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Rua e número, bairro ou lugar"><ul id="lista-de" role="listbox" aria-label="Endereços encontrados" hidden></ul></div></div>
+      <p class="aviso" id="aviso-de" role="status" hidden></p>
+      <div class="campo" data-k="ate"><label for="campo-ate">Até</label><div class="campo-in"><input id="campo-ate" type="text" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="lista-ate" aria-describedby="aviso-ate" autocomplete="off" spellcheck="false" enterkeyhint="done" placeholder="Rua e número, bairro ou lugar"><ul id="lista-ate" role="listbox" aria-label="Endereços encontrados" hidden></ul></div></div>
+      <p class="aviso" id="aviso-ate" role="status" hidden></p>
+      <button type="button" id="inverte" aria-label="Inverter partida e destino"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v15M4 15l4 4 4-4M16 20V5M12 9l4-4 4 4"/></svg></button>
+      <div class="campo"><label for="mapa-modelo">Com a</label><div class="campo-in"><select id="mapa-modelo"></select></div></div>
+    </form>
+    <p class="sug" id="sug-titulo">Sugestões de destino</p>
+    <div class="destinos" id="destinos" role="group" aria-labelledby="sug-titulo"></div>
+    <div class="mapa-res" aria-live="polite"><p><b id="vezes"></b><span id="vezes-txt"></span></p></div>
+    <div class="carga" aria-hidden="true"><span id="carga-txt">Carga completa</span><i><i id="carga-barra"></i></i></div>
+    <small>Distâncias calculadas pelas ruas, sem considerar mão única. Autonomia máxima do modelo, que varia com peso e relevo. Mapa © colaboradores do <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>.</small>
+  </div></div>
+</section>
+
+<section class="economia" id="economia">
+  <div class="miolo eco-topo"><h2>Quanto a gasolina leva de você?</h2>
+    <div class="eco-form">
+      <label>Você roda por dia <output id="o-km"></output><input type="range" id="km" min="5" max="50" step="1" value="20"></label>
+      <label>Preço do litro <output id="o-gas"></output><input type="range" id="gas" min="2" max="20" step="0.1" value="6.3"></label>
+      <label>Seu veículo faz <output id="o-kml"></output><input type="range" id="kml" min="8" max="45" step="1" value="30"></label>
+    </div></div>
+  <div class="bombas">
+    <div class="bomba posto"><span>No posto, por mês</span><b id="v-gas"></b></div>
+    <div class="bomba tomada"><i id="b-luz"></i><div><span>Na tomada, por mês</span><b id="v-luz"></b></div>
+      <p class="sobra" aria-live="polite"><span>Sobra por ano</span><strong id="ano"></strong></p></div>
+  </div>
+  <div class="miolo eco-pe"><p id="recarga"></p><small>Estimativa: 30 dias por mês, 0,03 kWh por km e energia a R$ 0,95 o kWh.</small></div>
+</section>
+</main>
+<script src="js/data.js"></script><script src="js/simuladores-base.js"></script><script src="js/mapa.js"></script><script src="js/enderecos.js"></script><script src="js/corrente.js"></script><script src="js/trajeto.js"></script><script src="js/simuladores.js"></script>
+</body></html>
